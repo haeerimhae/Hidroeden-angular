@@ -1,0 +1,75 @@
+import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { CartService } from '../../core/cart.service';
+import { CatalogService, soles } from '../../core/catalog.service';
+import { NewsletterService } from '../../core/newsletter.service';
+import { UiService } from '../../core/ui.service';
+import { FAQS, SITE } from '../../data/site.data';
+import { LettuceComponent } from '../../shared/lettuce.component';
+import { ProductCardComponent } from '../../shared/product-card.component';
+import { TurbineComponent } from '../../shared/turbine.component';
+
+@Component({
+  selector: 'app-home',
+  standalone: true,
+  imports: [RouterLink, FormsModule, LettuceComponent, TurbineComponent, ProductCardComponent],
+  templateUrl: './home.component.html',
+  styleUrl: './home.component.css',
+})
+export class HomeComponent {
+  private readonly cart = inject(CartService);
+  private readonly ui = inject(UiService);
+  private readonly newsletter = inject(NewsletterService);
+  protected readonly lettuce = inject(CatalogService).bySlug('lechuga-hidroponica')!;
+  protected readonly site = SITE;
+  protected readonly faqs = FAQS;
+  protected readonly money = (value: number) => soles.format(value);
+  protected readonly open = signal(0);
+  protected email = '';
+  protected readonly notice = signal('');
+  protected readonly whyIn = signal(false);
+  private readonly why = viewChild<ElementRef<HTMLElement>>('why');
+
+  constructor() {
+    /* la gota cae cuando la sección aparece al bajar ٩(◕‿◕)۶ */
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const el = this.why()?.nativeElement;
+      if (!el || !('IntersectionObserver' in window)) return this.whyIn.set(true);
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          this.whyIn.set(true);
+          io.disconnect();
+        }
+      }, { threshold: 0.3 });
+      io.observe(el);
+      destroyRef.onDestroy(() => io.disconnect());
+    });
+  }
+
+  protected readonly steps = [
+    { icon: 'fa-seedling', title: 'Germinamos', text: 'Las semillas brotan en pequeños cubos, protegidas y con humedad justa.' },
+    { icon: 'fa-droplet', title: 'Raíces en agua', text: 'Pasan a canales donde sus raíces toman agua con nutrientes, sin tierra.' },
+    { icon: 'fa-sun', title: 'Crecen con luz', text: 'Crecen en Satipo, cuidadas día a día hasta formar una cabeza tierna.' },
+    { icon: 'fa-hand-holding-heart', title: 'Cosechamos', text: 'Las cosechamos frescas para que lleguen crocantes a tu mesa.' },
+  ];
+
+  protected readonly reasons = [
+    { icon: 'fa-droplet', title: 'Cuidamos el agua', text: 'El agua circula y se reutiliza en el sistema, en lugar de perderse en el suelo.' },
+    { icon: 'fa-leaf', title: 'Enfoque ecoambiental', text: 'Cultivamos con respeto por el entorno de la selva central y su biodiversidad.' },
+    { icon: 'fa-lightbulb', title: 'Innovación en el campo', text: 'Traemos la hidroponía a Satipo para cultivar de forma más limpia y ordenada.' },
+  ];
+
+  protected orderNow(): void {
+    this.cart.add(this.lettuce.slug, 1);
+    this.ui.cartOpen.set(true);
+  }
+
+  protected subscribe(): void {
+    const email = this.email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return this.notice.set('Escribe un correo válido.');
+    this.notice.set(this.newsletter.subscribe(email) ? '¡Listo! Te avisaremos apenas salgan nuevas hortalizas.' : 'Ese correo ya está en la lista.');
+    this.email = '';
+  }
+}

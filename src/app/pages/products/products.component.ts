@@ -30,8 +30,8 @@ import { ProductCardComponent } from '../../shared/product-card.component';
     </section>
 
     <section class="wrap info">
-      <div><i class="fa-brands fa-whatsapp"></i><p><b>Pedido por WhatsApp</b> Coordinamos contigo la entrega y el envío.</p></div>
-      <div><i class="fa-solid fa-mobile-screen"></i><p><b>Pago con Yape</b> Te confirmamos el total antes de pagar.</p></div>
+      <div><i class="fa-brands fa-whatsapp"></i><p><b>Constancia por WhatsApp</b> Validamos tu pago y coordinamos la entrega.</p></div>
+      <div><i class="fa-solid fa-qrcode"></i><p><b>Pago con Yape o Plin</b> Pagas con QR al finalizar tu compra.</p></div>
       <div><i class="fa-solid fa-file-invoice"></i><p><b>Boleta o factura</b> Elige tu comprobante al hacer el pedido.</p></div>
     </section>
   `,

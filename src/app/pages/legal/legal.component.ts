@@ -10,9 +10,9 @@ const PAGES: Record<string, LegalPage> = {
     intro: 'Hacer tu pedido en HidroEden toma un par de minutos.',
     sections: [
       { h: '1. Elige tus productos', p: 'Agrega la cantidad de lechugas que necesitas al carrito. Tu carrito se guarda en este navegador aunque no tengas cuenta.' },
-      { h: '2. Completa tus datos', p: 'En “Hacer pedido” indica tu nombre, celular, dirección o referencia de entrega, la fecha y la hora aproximada, y el comprobante que necesitas.' },
-      { h: '3. Envía el pedido por WhatsApp', p: 'Se abrirá WhatsApp con el resumen listo. Te respondemos para confirmar disponibilidad, costo de envío y hora de entrega.' },
-      { h: '4. Paga con Yape', p: 'Cuando confirmemos el total, pagas con Yape y te enviamos tu pedido.' },
+      { h: '2. Completa tus datos', p: 'Al finalizar la compra indica tu nombre, celular, dirección o referencia de entrega, la fecha y la hora aproximada, y el comprobante que necesitas.' },
+      { h: '3. Paga con Yape o Plin', p: 'Elige tu método de pago. Te mostramos el QR, el número y el monto exacto; paga y toca “Finalizar compra”.' },
+      { h: '4. Envía tu constancia', p: 'Recibirás tu número de orden. Envíanos la captura de tu constancia por WhatsApp; validamos tu pago y coordinamos la entrega.' },
     ],
   },
   terminos: {
@@ -20,7 +20,7 @@ const PAGES: Record<string, LegalPage> = {
     intro: 'Al hacer un pedido en esta web aceptas estas condiciones.',
     sections: [
       { h: 'Pedidos', p: 'Los pedidos se confirman por WhatsApp. El precio publicado es por unidad; el costo de envío se informa antes del pago.' },
-      { h: 'Pagos', p: 'Aceptamos Yape. El pedido se prepara una vez confirmado el pago.' },
+      { h: 'Pagos', p: 'Aceptamos Yape y Plin. Validamos tu pago cuando recibimos tu constancia y luego preparamos tu pedido.' },
       { h: 'Entregas', p: 'La fecha y hora de entrega se coordinan con cada cliente según disponibilidad y zona.' },
       { h: 'Productos frescos', p: 'Al tratarse de hortalizas frescas, si tienes algún problema con tu pedido escríbenos el mismo día de la entrega para ayudarte.' },
     ],

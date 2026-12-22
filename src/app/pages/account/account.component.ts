@@ -52,7 +52,11 @@ import { LettuceComponent } from '../../shared/lettuce.component';
               <header>
                 <b>{{ order.code }}</b>
                 <span>{{ order.createdAt | date: "d MMM y, h:mm a" }}</span>
-                <span class="tag"><i class="fa-brands fa-whatsapp"></i> Enviado</span>
+                @if (order.payment) {
+                  <span class="tag tag--wait"><i class="fa-regular fa-clock"></i> Pago por validar · {{ order.payment === 'yape' ? 'Yape' : 'Plin' }}</span>
+                } @else {
+                  <span class="tag"><i class="fa-brands fa-whatsapp"></i> Enviado</span>
+                }
               </header>
               <ul>@for (item of order.items; track $index) { <li>{{ item.quantity }} × {{ item.name }}</li> }</ul>
               <footer>
@@ -108,6 +112,7 @@ import { LettuceComponent } from '../../shared/lettuce.component';
     .order header b { font: 600 1.1rem var(--display); color: var(--laguna); }
     .order header span { color: var(--muted); font-size: .9rem; }
     .tag { margin-left: auto; padding: 4px 12px; border-radius: 999px; background: #E6F8EC; color: #146C36 !important; font-weight: 700; }
+    .tag--wait { background: #FFF4D6; color: #7A5600 !important; }
     .order ul { margin: 12px 0; padding-left: 18px; color: var(--ink); }
     .order footer { padding-top: 12px; border-top: 1px dashed var(--line); color: var(--muted); font-size: .9rem; }
     .order footer b { font: 600 1.2rem var(--display); color: var(--laguna); }

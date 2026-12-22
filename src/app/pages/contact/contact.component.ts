@@ -33,7 +33,7 @@ import { SITE } from '../../data/site.data';
         </div>
         <div class="channel">
           <i class="fa-solid fa-mobile-screen"></i>
-          <div><b>Pagos</b><span>Yape, después de confirmar tu pedido</span></div>
+          <div><b>Pagos</b><span>Yape o Plin, al finalizar tu compra</span></div>
         </div>
         <div class="map">
           <iframe [src]="map" title="Mapa de Satipo, Junín" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>

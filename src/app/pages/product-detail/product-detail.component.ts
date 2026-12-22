@@ -51,7 +51,7 @@ import { TurbineComponent } from '../../shared/turbine.component';
           <div class="notes">
             <details open>
               <summary>Entrega y pago <i class="fa-solid fa-chevron-down"></i></summary>
-              <p>Coordinamos contigo por WhatsApp la fecha, la hora y el costo de envío. El pago es con Yape, después de confirmar tu pedido.</p>
+              <p>Pagas con Yape o Plin al finalizar tu compra y nos envías la constancia por WhatsApp. La fecha, la hora y el envío los coordinamos contigo.</p>
             </details>
             <details>
               <summary>Cómo conservarla <i class="fa-solid fa-chevron-down"></i></summary>

@@ -40,7 +40,7 @@ import { LettuceComponent } from '../shared/lettuce.component';
         </ul>
         <footer>
           <div class="total"><span>Subtotal</span><b>{{ money(cart.subtotal()) }}</b></div>
-          <p class="note">El envío y el pago por Yape se coordinan por WhatsApp.</p>
+          <p class="note">Pagas con Yape o Plin al finalizar tu pedido.</p>
           <a class="btn btn-primary btn-block" routerLink="/hacer-pedido" (click)="close()">Hacer pedido <i class="fa-solid fa-arrow-right"></i></a>
           <a class="btn btn-line btn-block" routerLink="/carrito" (click)="close()">Ver carrito</a>
         </footer>

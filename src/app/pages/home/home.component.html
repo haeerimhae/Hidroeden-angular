@@ -13,7 +13,7 @@
         <button type="button" class="btn btn-primary" (click)="orderNow()"><i class="fa-solid fa-basket-shopping"></i> Hacer pedido</button>
         <a class="btn btn-line" routerLink="/" fragment="como-cultivamos">Cómo cultivamos</a>
       </div>
-      <p class="hero__price"><b>{{ money(lettuce.price) }}</b> por unidad · Pago con Yape</p>
+      <p class="hero__price"><b>{{ money(lettuce.price) }}</b> por unidad · Pago con Yape o Plin</p>
     </div>
 
     <div class="hero__art" aria-hidden="true">
@@ -38,7 +38,7 @@
     <li><i class="fa-solid fa-droplet"></i> Cultivadas sin tierra</li>
     <li><i class="fa-solid fa-location-dot"></i> Cosecha fresca en Satipo</li>
     <li><i class="fa-brands fa-whatsapp"></i> Pedido por WhatsApp</li>
-    <li><i class="fa-solid fa-mobile-screen"></i> Pago con Yape</li>
+    <li><i class="fa-solid fa-qrcode"></i> Pago con Yape o Plin</li>
   </ul>
 </section>
 
@@ -77,8 +77,10 @@
 </section>
 
 <!-- por qué hidroponía -->
-<section class="section wrap why">
+<section class="section wrap why" #why>
   <div class="why__art" aria-hidden="true">
+    <span class="why__pool"></span>
+    <span class="why__splash"></span><span class="why__splash why__splash--2"></span>
     <div class="why__drop">
       <svg viewBox="0 0 200 240">
         <defs>
@@ -91,7 +93,7 @@
     </div>
     <app-turbine class="why__turbine" [speed]="10" />
   </div>
-  <div>
+  <div class="why__text">
     <p class="eyebrow">Por qué hidroponía</p>
     <h2 class="section-title">Innovación que <em class="accent">cuida</em> el agua</h2>
     <p class="lead">En HidroEden creemos que se puede cultivar mejor: con orden, limpieza y respeto por el entorno.</p>
@@ -116,8 +118,8 @@
     </div>
     <ol class="how__list">
       <li><b>1</b><h3>Elige tus lechugas</h3><p>Agrega la cantidad que necesitas a tu carrito.</p></li>
-      <li><b>2</b><h3>Envíalo por WhatsApp</h3><p>Completa tus datos y fecha de entrega; el pedido nos llega listo.</p></li>
-      <li><b>3</b><h3>Paga con Yape y recibe</h3><p>Te confirmamos el envío y el total, pagas con Yape y te las llevamos.</p></li>
+      <li><b>2</b><h3>Paga con Yape o Plin</h3><p>Completa tus datos y paga escaneando el QR con el monto exacto.</p></li>
+      <li><b>3</b><h3>Envía tu constancia</h3><p>Mándanos la captura por WhatsApp, validamos tu pago y te las llevamos.</p></li>
     </ol>
     <div class="how__cta">
       <button type="button" class="btn btn-primary" (click)="orderNow()">Empezar mi pedido <i class="fa-solid fa-arrow-right"></i></button>

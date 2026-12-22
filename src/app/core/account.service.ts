@@ -47,6 +47,20 @@ export class AccountService {
     this.setUser(null);
   }
 
+  /* número de orden tipo tienda: HE-AAMMDD-NNNNN
+     fecha de Lima + segundo del día (00000–86399), así no se repite entre pedidos.
+     Cuando haya API, el número correlativo lo dará el servidor ✿ */
+  nextOrderCode(): string {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'America/Lima', year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+    }).formatToParts(new Date()).map((part) => [part.type, part.value]));
+    let seconds = (+parts['hour'] * 3600) + (+parts['minute'] * 60) + (+parts['second']);
+    const prefix = `HE-${parts['year']}${parts['month']}${parts['day']}-`;
+    const used = new Set(this.orders().map((order) => order.code));
+    while (used.has(prefix + String(seconds).padStart(5, '0'))) seconds = (seconds + 1) % 86400;
+    return prefix + String(seconds).padStart(5, '0');
+  }
+
   saveOrder(order: Order): void {
     this.orders.update((list) => [order, ...list]);
     writeStore('he.orders', this.orders());

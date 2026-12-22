@@ -1,3 +1,5 @@
+import { PaymentMethod } from '../core/models';
+
 /* datos tomados de hidroeden.com; lo que falta se confirma con Clinton uwu */
 export const SITE = {
   name: 'HidroEden',
@@ -12,6 +14,16 @@ export const SITE = {
 
 export const WHATSAPP_NUMBER = '51954116275';
 
+/* pagos: solo Yape y Plin. Los QR oficiales van en public/img (los da Clinton desde cada app) ✿ */
+export const PAYMENT = {
+  holder: 'Clinton Sagarvinaga',
+  proofPhone: '954 116 275',
+  methods: {
+    yape: { label: 'Yape', number: '954 116 275', qr: 'img/qr-yape.png', app: 'Yape' },
+    plin: { label: 'Plin', number: '954 116 275', qr: 'img/qr-plin.png', app: 'tu app con Plin' },
+  } as Record<PaymentMethod, { label: string; number: string; qr: string; app: string }>,
+};
+
 export const FAQS = [
   {
     q: '¿Qué es una lechuga hidropónica?',
@@ -19,11 +31,11 @@ export const FAQS = [
   },
   {
     q: '¿Cómo hago mi pedido?',
-    a: 'Agrega tus lechugas al carrito, completa tus datos y envía el pedido por WhatsApp. Ahí coordinamos contigo la entrega, el costo de envío y el pago.',
+    a: 'Agrega tus lechugas al carrito, completa tus datos y elige Yape o Plin. Te mostramos el QR y el monto; pagas, finalizas la compra y nos envías tu constancia por WhatsApp.',
   },
   {
     q: '¿Cómo pago?',
-    a: 'Por Yape. El monto final (con envío) te lo confirmamos por WhatsApp antes de que pagues.',
+    a: 'Con Yape o Plin. Al finalizar tu pedido verás el QR, el número y el monto exacto. Validamos tu pago cuando recibimos tu constancia por WhatsApp.',
   },
   {
     q: '¿Puedo pedir boleta o factura?',

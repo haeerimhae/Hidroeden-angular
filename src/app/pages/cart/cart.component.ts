@@ -39,8 +39,8 @@ import { LettuceComponent } from '../../shared/lettuce.component';
           <div class="row"><span>Productos ({{ cart.count() }})</span><b>{{ money(cart.subtotal()) }}</b></div>
           <div class="row"><span>Envío</span><span>Se coordina por WhatsApp</span></div>
           <div class="row row--total"><span>Subtotal</span><b>{{ money(cart.subtotal()) }}</b></div>
-          <a class="btn btn-primary btn-block" routerLink="/hacer-pedido">Hacer pedido <i class="fa-solid fa-arrow-right"></i></a>
-          <p class="note"><i class="fa-solid fa-mobile-screen"></i> Pagas con Yape cuando confirmemos tu pedido.</p>
+          <a class="btn btn-primary btn-block" routerLink="/hacer-pedido">Finalizar compra <i class="fa-solid fa-arrow-right"></i></a>
+          <p class="note"><i class="fa-solid fa-mobile-screen"></i> Pagas con Yape o Plin al finalizar tu compra.</p>
         </aside>
       } @else {
         <div class="empty card">

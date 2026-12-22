@@ -37,7 +37,7 @@ import { LogoComponent } from '../shared/logo.component';
           <h3>Pedidos</h3>
           <a [href]="wsp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> {{ site.phone }}</a>
           <p><i class="fa-solid fa-location-dot"></i> {{ site.region }}</p>
-          <p><i class="fa-solid fa-mobile-screen"></i> Pago con Yape</p>
+          <p><i class="fa-solid fa-mobile-screen"></i> Pago con Yape o Plin</p>
         </div>
       </div>
       <div class="wrap legal">

@@ -1,0 +1,167 @@
+<!-- portada: burbuja flotante con la lechuga y molinos girando -->
+<section class="wrap hero-wrap">
+  <div class="hero">
+    <svg class="hills" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 170 C220 150 420 175 640 120 S1000 60 1200 90 V200 H0Z" fill="#D5EFBF" />
+      <path d="M0 200 V185 C260 180 520 190 760 150 S1080 120 1200 140 V200Z" fill="#B3DE92" />
+    </svg>
+    <div class="hero__text">
+      <p class="eyebrow">Hidroponía en {{ site.city }}</p>
+      <h1>Lechugas hidropónicas, <span class="nowrap">nacidas del <em class="accent">agua.</em></span></h1>
+      <p class="lead">Cultivadas en {{ site.region.split(' · ')[0] }} con hidroponía: más frescura y un uso cuidadoso del agua.</p>
+      <div class="hero__cta">
+        <button type="button" class="btn btn-primary" (click)="orderNow()"><i class="fa-solid fa-basket-shopping"></i> Hacer pedido</button>
+        <a class="btn btn-line" routerLink="/" fragment="como-cultivamos">Cómo cultivamos</a>
+      </div>
+      <p class="hero__price"><b>{{ money(lettuce.price) }}</b> por unidad · Pago con Yape o Plin</p>
+    </div>
+
+    <div class="hero__art" aria-hidden="true">
+      <app-turbine class="turbine t1" [speed]="8" />
+      <app-turbine class="turbine t2" [speed]="11" />
+      <div class="float">
+        <div class="orb">
+          <div class="orb__inner"><app-lettuce [seed]="7" label="Lechuga hidropónica" /></div>
+          <span class="orb__shine"></span>
+        </div>
+      </div>
+      <span class="bub bub--1"></span><span class="bub bub--2"></span><span class="bub bub--3"></span>
+      <svg class="waves" viewBox="0 0 200 60" fill="none">
+        <path d="M2 18 C30 4 52 32 80 18 S130 4 158 18 S190 26 198 20" />
+        <path d="M2 34 C30 20 52 48 80 34 S130 20 158 34 S190 42 198 36" />
+        <path d="M2 50 C30 36 52 64 80 50 S130 36 158 50" />
+      </svg>
+    </div>
+  </div>
+
+  <ul class="facts">
+    <li><i class="fa-solid fa-droplet"></i> Cultivadas sin tierra</li>
+    <li><i class="fa-solid fa-location-dot"></i> Cosecha fresca en Satipo</li>
+    <li><i class="fa-brands fa-whatsapp"></i> Pedido por WhatsApp</li>
+    <li><i class="fa-solid fa-qrcode"></i> Pago con Yape o Plin</li>
+  </ul>
+</section>
+
+<!-- producto destacado -->
+<section class="section wrap featured">
+  <div class="featured__head">
+    <p class="eyebrow">Nuestro producto</p>
+    <h2 class="section-title">Fresca, crocante y <em class="accent">lista</em> para tu mesa</h2>
+    <p class="lead">Ideal para ensaladas, sánguches, hamburguesas y jugos verdes. Elige cuántas quieres y coordina la entrega por WhatsApp.</p>
+    <ul class="checks">
+      @for (item of lettuce.highlights; track item) { <li><i class="fa-solid fa-circle-check"></i> {{ item }}</li> }
+    </ul>
+  </div>
+  <app-product-card [product]="lettuce" />
+</section>
+
+<!-- cómo cultivamos -->
+<section class="section grow" id="como-cultivamos">
+  <div class="wrap">
+    <div class="center-head">
+      <p class="eyebrow">Cómo cultivamos</p>
+      <h2 class="section-title">Del agua a tu mesa, <em class="accent">sin tierra</em></h2>
+      <p class="lead">La hidroponía es cultivar con las raíces en agua con nutrientes. Así lo hacemos en HidroEden.</p>
+    </div>
+    <ol class="flow">
+      @for (step of steps; track step.title; let i = $index) {
+        <li class="flow__step" [style.--i]="i">
+          <span class="flow__dot"><i class="fa-solid {{ step.icon }}"></i></span>
+          <small>Paso {{ i + 1 }}</small>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- por qué hidroponía -->
+<section class="section wrap why" #why [class.in]="whyIn()">
+  <div class="why__art" aria-hidden="true">
+    <span class="why__splash"></span>
+    <div class="why__drop">
+      <svg viewBox="0 0 200 240">
+        <defs>
+          <linearGradient id="gota-grande" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8F8FE" /><stop offset=".55" stop-color="#7FD3EC" /><stop offset="1" stop-color="#12A4C9" /></linearGradient>
+        </defs>
+        <path d="M100 8 C100 8 22 100 22 152 a78 78 0 0 0 156 0 C178 100 100 8 100 8Z" fill="url(#gota-grande)" stroke="#fff" stroke-width="3" />
+        <ellipse cx="66" cy="120" rx="12" ry="26" fill="#fff" opacity=".55" transform="rotate(20 66 120)" />
+      </svg>
+      <div class="why__plant"><app-lettuce [seed]="31" label="Lechuga" /></div>
+    </div>
+    <app-turbine class="why__turbine" [speed]="10" />
+  </div>
+  <div class="why__text">
+    <p class="eyebrow">Por qué hidroponía</p>
+    <h2 class="section-title">Innovación que <em class="accent">cuida</em> el agua</h2>
+    <p class="lead">En HidroEden creemos que se puede cultivar mejor: con orden, limpieza y respeto por el entorno.</p>
+    <ul class="reasons">
+      @for (reason of reasons; track reason.title) {
+        <li>
+          <span class="reasons__ic"><i class="fa-solid {{ reason.icon }}"></i></span>
+          <div><h3>{{ reason.title }}</h3><p>{{ reason.text }}</p></div>
+        </li>
+      }
+    </ul>
+    <a class="btn btn-line" routerLink="/nosotros">Conoce nuestra historia <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- cómo pedir -->
+<section class="section how">
+  <div class="wrap">
+    <div class="center-head">
+      <p class="eyebrow">Cómo pedir</p>
+      <h2 class="section-title">Tu pedido en <em class="accent">tres</em> pasos</h2>
+    </div>
+    <ol class="how__list">
+      <li><b>1</b><h3>Elige tus lechugas</h3><p>Agrega la cantidad que necesitas a tu carrito.</p></li>
+      <li><b>2</b><h3>Paga con Yape o Plin</h3><p>Completa tus datos y paga escaneando el QR con el monto exacto.</p></li>
+      <li><b>3</b><h3>Envía tu constancia</h3><p>Mándanos la captura por WhatsApp, validamos tu pago y te las llevamos.</p></li>
+    </ol>
+    <div class="how__cta">
+      <button type="button" class="btn btn-primary" (click)="orderNow()">Empezar mi pedido <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- próximamente -->
+<section class="section wrap soon" id="proximamente">
+  <div class="soon__box">
+    <span class="bub bub--a" aria-hidden="true"></span><span class="bub bub--b" aria-hidden="true"></span>
+    <div>
+      <p class="eyebrow">Próximamente</p>
+      <h2 class="section-title">Esto recién es el <em class="accent">comienzo</em></h2>
+      <p class="lead">Estamos preparando más hortalizas hidropónicas. Déjanos tu correo y te avisamos primero.</p>
+    </div>
+    <form class="soon__form" (ngSubmit)="subscribe()" novalidate>
+      <label class="sr-only" for="aviso-correo">Tu correo</label>
+      <input id="aviso-correo" class="input" type="email" name="email" [(ngModel)]="email" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+      <button class="btn btn-primary" type="submit">Avísame</button>
+      @if (notice()) { <p class="soon__msg" role="status">{{ notice() }}</p> }
+    </form>
+  </div>
+</section>
+
+<!-- preguntas frecuentes -->
+<section class="section wrap faq">
+  <div>
+    <p class="eyebrow">Preguntas frecuentes</p>
+    <h2 class="section-title">¿Tienes <em class="accent">dudas?</em></h2>
+    <p class="lead">Si no encuentras tu respuesta, escríbenos por WhatsApp y te ayudamos.</p>
+    <a class="btn btn-line" routerLink="/contacto">Ir a contacto</a>
+  </div>
+  <div class="faq__list">
+    @for (item of faqs; track item.q; let i = $index) {
+      <div class="faq__item" [class.open]="open() === i">
+        <h3>
+          <button type="button" [attr.aria-expanded]="open() === i" [attr.aria-controls]="'faq-' + i" (click)="open.set(open() === i ? -1 : i)">
+            {{ item.q }} <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          </button>
+        </h3>
+        <div class="faq__a" [id]="'faq-' + i" role="region"><div><p>{{ item.a }}</p></div></div>
+      </div>
+    }
+  </div>
+</section>

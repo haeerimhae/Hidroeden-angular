@@ -26,6 +26,8 @@ export interface Customer {
   address?: string;
 }
 
+export type PaymentMethod = 'yape' | 'plin';
+
 export type Receipt = 'ninguno' | 'boleta' | 'factura';
 
 export interface Order {
@@ -37,6 +39,8 @@ export interface Order {
   deliveryTime: string;
   receipt: Receipt;
   receiptId?: string;
+  payment?: PaymentMethod;
+  note?: string;
   items: { name: string; quantity: number; price: number }[];
   total: number;
 }
