@@ -10,9 +10,14 @@ import { LogoComponent } from '../shared/logo.component';
   imports: [RouterLink, LogoComponent],
   template: `
     <footer class="foot">
-      <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 40 C240 0 480 80 720 40 S1200 0 1440 40 V80 H0Z" fill="currentColor" />
-      </svg>
+      <!-- olas en movimiento: 3 capas que se deslizan a distinto ritmo ~ -->
+      <div class="waves" aria-hidden="true">
+        @for (layer of waves; track layer) {
+          <svg class="wave wave--{{ layer }}" viewBox="0 0 2880 80" preserveAspectRatio="none">
+            <path d="M0 40 Q180 12 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40 V80 H0Z" />
+          </svg>
+        }
+      </div>
       <div class="wrap grid">
         <div class="brand">
           <app-logo [light]="true" />
@@ -42,13 +47,18 @@ import { LogoComponent } from '../shared/logo.component';
       </div>
       <div class="wrap legal">
         <span>© {{ year }} HidroEden. Todos los derechos reservados.</span>
-        <span>Ilustraciones referenciales.</span>
       </div>
     </footer>
   `,
   styles: [`
-    .foot { position: relative; margin-top: 40px; padding: 70px 0 28px; background: var(--laguna-deep); color: #CFE7F2; }
-    .wave { position: absolute; left: 0; top: -1px; width: 100%; height: 50px; color: #F3FAFD; transform: scaleY(-1); }
+    .foot { position: relative; margin-top: 100px; padding: 70px 0 28px; background: var(--laguna-deep); color: #CFE7F2; }
+    .waves { position: absolute; left: 0; right: 0; top: -58px; height: 60px; overflow: hidden; pointer-events: none; }
+    .wave { position: absolute; left: 0; bottom: 0; width: 200%; max-width: none; height: 100%; animation: wave-move linear infinite; }
+    .wave--back { height: 100%; fill: var(--agua); opacity: .28; animation-duration: 16s; animation-direction: reverse; }
+    .wave--mid { height: 82%; fill: var(--laguna); opacity: .6; animation-duration: 11s; transform: translateX(-12%); }
+    .wave--front { height: 62%; fill: var(--laguna-deep); animation-duration: 20s; }
+    @keyframes wave-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .wave { animation: none; } }
     .grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 32px; }
     .brand p { margin-top: 14px; max-width: 34ch; }
     .motto { font: italic 400 1.35rem var(--serif); color: #fff; }
@@ -65,5 +75,6 @@ import { LogoComponent } from '../shared/logo.component';
 export class SiteFooterComponent {
   protected readonly site = SITE;
   protected readonly year = new Date().getFullYear();
+  protected readonly waves = ['back', 'mid', 'front'];
   protected readonly wsp = whatsappUrl('Hola HidroEden, quiero hacer una consulta 🥬');
 }
