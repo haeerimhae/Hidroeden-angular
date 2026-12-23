@@ -53,6 +53,17 @@
 .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 22px 0 0; padding: 0; list-style: none; color: var(--laguna); font-weight: 600; }
 .facts i { margin-right: 6px; color: var(--agua); }
 
+/* agua: el canvas dibuja la portada deformada por las ondas; el HTML real queda debajo para lectores, buscador y clics */
+.water { position: absolute; z-index: 4; inset: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
+.hero .hero__text { z-index: 5; }
+.hero .eyebrow, .hero h1 .accent { color: var(--laguna); }
+.hero .lead, .hero__price { color: var(--ink); }
+.hero.water-on .hero__art { visibility: hidden; }
+.hero.water-on:not(.measuring) :is(.eyebrow, h1, h1 .accent, .lead, .hero__price, .hero__price b) { color: transparent; }
+.hero.water-on .eyebrow::before { opacity: 0; }
+.hero.water-on .hero__text ::selection { color: transparent; background: rgba(18, 164, 201, .3); }
+.hero.water-on .float, .hero.water-on .bub, .hero.measuring .float, .hero.measuring .bub, .hero.measuring .hero__text { animation: none; }
+
 @keyframes float { 50% { transform: translateY(-16px); } }
 @keyframes bob { 50% { transform: translateY(-10px) translateX(4px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }

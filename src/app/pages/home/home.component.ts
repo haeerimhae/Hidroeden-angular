@@ -9,11 +9,12 @@ import { FAQS, SITE } from '../../data/site.data';
 import { LettuceComponent } from '../../shared/lettuce.component';
 import { ProductCardComponent } from '../../shared/product-card.component';
 import { TurbineComponent } from '../../shared/turbine.component';
+import { WaterHeroDirective } from './water/water-hero.directive';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, FormsModule, LettuceComponent, TurbineComponent, ProductCardComponent],
+  imports: [RouterLink, FormsModule, LettuceComponent, TurbineComponent, ProductCardComponent, WaterHeroDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
