@@ -3,17 +3,25 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AccountService } from '../core/account.service';
 import { AccessMode, UiService } from '../core/ui.service';
 import { LogoComponent } from '../shared/logo.component';
+import { PhotoCarouselComponent } from '../shared/photo-carousel.component';
 
-/* ventanita para iniciar sesión o crear cuenta */
+/* ventanita para iniciar sesión o crear cuenta: fotos de lechugas a un lado, formulario al otro ✿ */
 @Component({
   selector: 'app-access-modal',
   standalone: true,
-  imports: [ReactiveFormsModule, LogoComponent],
+  imports: [ReactiveFormsModule, LogoComponent, PhotoCarouselComponent],
   template: `
     <div class="overlay" role="dialog" aria-modal="true" aria-labelledby="acceso-titulo">
       <div class="bg" (click)="close()"></div>
       <div class="box">
-        <span class="bubble b1" aria-hidden="true"></span><span class="bubble b2" aria-hidden="true"></span>
+        <aside class="side">
+          <app-photo-carousel class="side__photo" label="Fotos de lechugas hidropónicas" [controls]="false" [interval]="3800" [width]="700" />
+          <div class="side__text">
+            <p><i class="fa-solid fa-seedling"></i> Hidroponía en Satipo</p>
+            <b>Lechugas frescas, cultivadas sin tierra</b>
+          </div>
+        </aside>
+        <div class="main">
         <button type="button" class="x" aria-label="Cerrar" (click)="close()"><i class="fa-solid fa-xmark"></i></button>
         <app-logo />
         <h2 id="acceso-titulo">{{ mode() === 'login' ? 'Hola de nuevo' : 'Crea tu cuenta' }}</h2>
@@ -54,28 +62,32 @@ import { LogoComponent } from '../shared/logo.component';
           </form>
         }
         <p class="note"><i class="fa-solid fa-circle-info"></i> Por ahora tu cuenta se guarda en este navegador.</p>
+        </div>
       </div>
     </div>
   `,
   styles: [`
     .overlay { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; }
-    .bg { position: absolute; inset: 0; background: rgba(8, 58, 80, .55); backdrop-filter: blur(8px); animation: fade .25s; }
+    .bg { position: absolute; inset: 0; background: rgba(14, 44, 26, .55); backdrop-filter: blur(8px); animation: fade .25s; }
     .box {
-      position: relative; overflow: hidden auto; width: min(440px, 100%); max-height: calc(100dvh - 32px);
-      padding: 30px 28px 24px; border-radius: 28px;
-      background: linear-gradient(180deg, #E4F5FC 0%, #fff 38%); box-shadow: 0 40px 80px -30px rgba(8, 58, 80, .7);
+      position: relative; display: grid; grid-template-columns: 0.9fr 1.1fr; overflow: hidden; width: min(820px, 100%); max-height: calc(100dvh - 32px);
+      border-radius: 28px; background: #fff; box-shadow: 0 40px 80px -30px rgba(8, 58, 80, .7);
       animation: pop .35s var(--ease);
     }
-    .bubble { position: absolute; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, rgba(189, 230, 246, .4) 60%, rgba(18, 164, 201, .15)); border: 1px solid rgba(255, 255, 255, .9); pointer-events: none; }
-    .b1 { width: 90px; height: 90px; right: -24px; top: 60px; }
-    .b2 { width: 34px; height: 34px; right: 70px; top: 18px; }
+    .side { position: relative; min-height: 100%; }
+    .side__photo { position: absolute; inset: 0; border-radius: 0; }
+    .side::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(8, 40, 20, .7)); pointer-events: none; }
+    .side__text { position: absolute; left: 22px; right: 22px; bottom: 22px; z-index: 1; color: #fff; }
+    .side__text p { margin: 0 0 6px; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+    .side__text b { font: 600 1.5rem/1.15 var(--display); }
+    .main { position: relative; overflow: auto; padding: 30px 28px 24px; background: linear-gradient(180deg, #EEF8E6 0%, #fff 34%); }
     .x { position: absolute; top: 14px; right: 14px; z-index: 1; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: #fff; color: var(--laguna); box-shadow: var(--shadow); }
     h2 { margin-top: 18px; font-size: 1.9rem; }
     .sub { margin-top: 6px; color: var(--muted); }
     .tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin: 20px 0; padding: 4px; border-radius: 999px; background: var(--rocio); border: 1px solid var(--line); }
     .tabs button { position: relative; z-index: 1; min-height: 44px; border: 0; background: none; border-radius: 999px; font: 600 .95rem var(--display); color: var(--muted); transition: color .25s; }
     .tabs button.on { color: #fff; }
-    .tabs__pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--laguna); transition: transform .35s var(--ease); }
+    .tabs__pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--hoja-ink); transition: transform .35s var(--ease); }
     .tabs__pill.right { transform: translateX(100%); }
     .form { display: grid; gap: 14px; }
     .switch { text-align: center; font-size: .9rem; color: var(--muted); }
@@ -84,6 +96,13 @@ import { LogoComponent } from '../shared/logo.component';
     .note i { margin-top: 4px; color: var(--agua); }
     @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.97); } }
     @keyframes fade { from { opacity: 0; } }
+    @media (max-width: 680px) {
+      .box { grid-template-columns: 1fr; overflow: auto; }
+      .side { min-height: 150px; }
+      .side__text b { font-size: 1.1rem; }
+      .side__text p { display: none; }
+      .main { overflow: visible; }
+    }
   `],
 })
 export class AccessModalComponent implements AfterViewInit {

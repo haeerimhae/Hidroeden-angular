@@ -1,15 +1,15 @@
+import { LETTUCE_PHOTOS, photoUrl } from '../data/photos.data';
 import { Component, HostListener, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../core/cart.service';
 import { soles } from '../core/catalog.service';
 import { UiService } from '../core/ui.service';
-import { LettuceComponent } from '../shared/lettuce.component';
 
 /* carrito desplegable, guardado en el navegador aunque no haya cuenta uwu */
 @Component({
   selector: 'app-mini-cart',
   standalone: true,
-  imports: [RouterLink, LettuceComponent],
+  imports: [RouterLink],
   template: `
     <section class="mini" id="mini-carrito" role="dialog" aria-label="Tu carrito">
       <header>
@@ -21,7 +21,7 @@ import { LettuceComponent } from '../shared/lettuce.component';
         <ul>
           @for (item of cart.items(); track item.slug) {
             <li>
-              <a class="pic" [routerLink]="['/productos', item.slug]" (click)="close()" [attr.aria-label]="item.product.name"><app-lettuce [seed]="11" /></a>
+              <a class="pic" [routerLink]="['/productos', item.slug]" (click)="close()" [attr.aria-label]="item.product.name"><img [src]="thumb" alt="" loading="lazy"></a>
               <div class="info">
                 <a [routerLink]="['/productos', item.slug]" (click)="close()">{{ item.product.name }}</a>
                 <small>{{ money(item.product.price) }} la {{ item.product.unit }}</small>
@@ -67,7 +67,8 @@ import { LettuceComponent } from '../shared/lettuce.component';
     ul { list-style: none; margin: 0; padding: 4px 18px; overflow-y: auto; }
     li { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; }
     li + li { border-top: 1px dashed var(--line); }
-    .pic { display: block; width: 64px; height: 64px; padding: 6px; border-radius: 18px; background: var(--hoja-soft); }
+    .pic { display: block; overflow: hidden; width: 64px; height: 64px; border-radius: 18px; background: var(--hoja-soft); }
+    .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .info { display: grid; gap: 2px; min-width: 0; }
     .info > a { font: 600 1rem var(--display); color: var(--laguna); text-decoration: none; }
     .info small { color: var(--muted); font-size: .82rem; }
@@ -89,6 +90,8 @@ import { LettuceComponent } from '../shared/lettuce.component';
   `],
 })
 export class MiniCartComponent {
+  /* foto referencial de lechuga para la miniatura */
+  protected readonly thumb = photoUrl(LETTUCE_PHOTOS[0], 200);
   protected readonly cart = inject(CartService);
   private readonly ui = inject(UiService);
   protected readonly money = (value: number) => soles.format(value);

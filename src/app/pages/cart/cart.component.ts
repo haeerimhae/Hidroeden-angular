@@ -1,3 +1,4 @@
+import { LETTUCE_PHOTOS, photoUrl } from '../../data/photos.data';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../core/cart.service';
@@ -19,7 +20,7 @@ import { LettuceComponent } from '../../shared/lettuce.component';
         <ul class="items">
           @for (item of cart.items(); track item.slug) {
             <li class="item">
-              <a class="pic" [routerLink]="['/productos', item.slug]" [attr.aria-label]="item.product.name"><app-lettuce [seed]="7" /></a>
+              <a class="pic" [routerLink]="['/productos', item.slug]" [attr.aria-label]="item.product.name"><img [src]="thumb" alt="" loading="lazy"></a>
               <div class="meta">
                 <h2><a [routerLink]="['/productos', item.slug]">{{ item.product.name }}</a></h2>
                 <p>{{ money(item.product.price) }} la {{ item.product.unit }}</p>
@@ -57,7 +58,8 @@ import { LettuceComponent } from '../../shared/lettuce.component';
     .layout { display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: start; padding-block: 16px 96px; }
     .items { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
     .item { display: grid; grid-template-columns: 84px 1fr auto auto auto; gap: 18px; align-items: center; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
-    .pic { display: block; padding: 8px; border-radius: 22px; background: var(--hoja-soft); }
+    .pic { display: block; overflow: hidden; aspect-ratio: 1; border-radius: 22px; background: var(--hoja-soft); }
+    .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .meta h2 { font-size: 1.2rem; }
     .meta a { color: inherit; text-decoration: none; }
     .meta p { color: var(--muted); }
@@ -85,6 +87,8 @@ import { LettuceComponent } from '../../shared/lettuce.component';
   `],
 })
 export class CartComponent {
+  /* foto referencial de lechuga para la miniatura */
+  protected readonly thumb = photoUrl(LETTUCE_PHOTOS[0], 200);
   protected readonly cart = inject(CartService);
   protected readonly money = (value: number) => soles.format(value);
 }

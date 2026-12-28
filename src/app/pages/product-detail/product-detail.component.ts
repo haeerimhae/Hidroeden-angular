@@ -3,13 +3,12 @@ import { Router, RouterLink } from '@angular/router';
 import { CartService } from '../../core/cart.service';
 import { CatalogService, soles } from '../../core/catalog.service';
 import { UiService } from '../../core/ui.service';
-import { LettuceComponent } from '../../shared/lettuce.component';
-import { TurbineComponent } from '../../shared/turbine.component';
+import { PhotoCarouselComponent } from '../../shared/photo-carousel.component';
 
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [RouterLink, LettuceComponent, TurbineComponent],
+  imports: [RouterLink, PhotoCarouselComponent],
   template: `
     @if (product(); as p) {
       <nav class="wrap crumbs" aria-label="Ruta">
@@ -20,9 +19,8 @@ import { TurbineComponent } from '../../shared/turbine.component';
 
       <section class="wrap detail">
         <div class="art">
-          <app-turbine class="turb" [speed]="9" />
-          <div class="orb"><div class="orb__in"><app-lettuce [seed]="7" [label]="p.name" /></div></div>
-          <p class="hint"><i class="fa-regular fa-hand-pointer"></i> Pasa el mouse o toca la lechuga</p>
+          <app-photo-carousel class="gallery" [label]="'Fotos de ' + p.name" [width]="1200" [interval]="5000" />
+          <p class="hint"><i class="fa-regular fa-hand-pointer"></i> Desliza para ver más fotos</p>
         </div>
 
         <div class="info">
@@ -72,14 +70,9 @@ import { TurbineComponent } from '../../shared/turbine.component';
     .crumbs a { text-decoration: none; }
     .crumbs i { font-size: .6rem; }
     .detail { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 72px); align-items: center; padding-block: 28px 96px; }
-    .art { position: relative; display: grid; justify-items: center; padding: 40px 20px 24px; border-radius: 36px; background: linear-gradient(180deg, #C8EBF8, #E6F6E0); border: 1px solid #fff; box-shadow: var(--shadow-lg); }
-    .turb { position: absolute; width: 74px; right: 6%; top: 6%; }
-    .orb { width: min(380px, 90%); aspect-ratio: 1; padding: 5%; border-radius: 50%; animation: float 6s ease-in-out infinite;
-      background: radial-gradient(circle at 30% 25%, #fff, rgba(255, 255, 255, .55) 45%, rgba(189, 230, 246, .6)); border: 1px solid #fff;
-      box-shadow: 0 40px 60px -30px rgba(11, 79, 108, .45), inset 0 -18px 40px rgba(18, 164, 201, .18); }
-    .orb__in { display: grid; place-items: center; height: 100%; padding: 12%; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #F4FBEC, #D9F0C9 60%, #BFE3A6); }
-    .orb__in app-lettuce { width: 100%; }
-    .hint { margin-top: 18px; font-size: .85rem; color: var(--muted); }
+    .art { display: grid; gap: 12px; }
+    .gallery { aspect-ratio: 4 / 5; border-radius: 32px; overflow: hidden; box-shadow: var(--shadow-lg); }
+    .hint { justify-self: center; font-size: .85rem; color: var(--muted); }
     h1 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); }
     .price { margin-top: 10px; color: var(--muted); }
     .price b { font: 600 2rem var(--display); color: var(--laguna); }
@@ -98,7 +91,6 @@ import { TurbineComponent } from '../../shared/turbine.component';
     details[open] summary i { transform: rotate(180deg); }
     details p { padding-bottom: 18px; color: var(--muted); }
     .missing { display: grid; justify-items: start; gap: 20px; padding-block: 80px; }
-    @keyframes float { 50% { transform: translateY(-14px); } }
     @media (max-width: 900px) { .detail { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
   `],

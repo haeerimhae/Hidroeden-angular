@@ -47,10 +47,13 @@ import { LogoComponent } from '../shared/logo.component';
       </div>
       <div class="wrap legal">
         <span>© {{ year }} HidroEden. Todos los derechos reservados.</span>
+        <span class="credits">Fotos de lechugas referenciales: <a href="https://www.pexels.com/search/hydroponic%20lettuce/" target="_blank" rel="noopener">Pexels</a>.</span>
       </div>
     </footer>
   `,
   styles: [`
+    .credits { opacity: .75; }
+    .credits a { color: inherit; }
     .foot { position: relative; margin-top: 100px; padding: 70px 0 28px; background: var(--laguna-deep); color: #CFE7F2; }
     .waves { position: absolute; left: 0; right: 0; top: -58px; height: 60px; overflow: hidden; pointer-events: none; }
     .wave { position: absolute; left: 0; bottom: 0; width: 200%; max-width: none; height: 100%; animation: wave-move linear infinite; }
