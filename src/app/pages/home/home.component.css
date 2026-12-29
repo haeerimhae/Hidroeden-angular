@@ -37,10 +37,11 @@
 .flowline { stroke: #3FBF98; stroke-width: 3; stroke-dasharray: 5 11; opacity: 0; animation: show .4s ease 1.5s forwards, up 1s linear 1.5s infinite; }
 .flowline--back { animation: show .4s ease 1.7s forwards, up 1.3s linear 1.7s infinite; }
 .channel { filter: drop-shadow(0 8px 10px rgba(30, 80, 40, .22)); }
-.run { animation: run 1.6s linear infinite; }
+.run { animation: run 1.4s linear infinite; }
 .roots { transform-box: fill-box; transform-origin: 50% 0; animation: sway 3.2s ease-in-out infinite alternate; }
 .sprout { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.05); animation: grow .9s var(--ease) calc(1.2s + var(--i) * .12s) forwards; }
-.wave { animation: wave 3s linear infinite; }
+.wave { animation: wave 2.4s linear infinite; }
+.wave--back { animation-duration: 3.6s; }
 .bubble { fill: rgba(255, 255, 255, .85); animation: bubble 2.6s ease-in infinite; }
 .bubble--2 { animation-delay: -.9s; }
 .bubble--3 { animation-delay: -1.7s; }
@@ -70,7 +71,7 @@
 @keyframes run { to { transform: translateX(60px); } }
 @keyframes sway { from { rotate: -6deg; } to { rotate: 6deg; } }
 @keyframes grow { to { transform: scale(1); } }
-@keyframes wave { to { transform: translateX(-80px); } }
+@keyframes wave { from { transform: translateX(0); } to { transform: translateX(-80px); } }
 @keyframes bubble { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-50px); opacity: 0; } }
 @keyframes blink { 50% { opacity: .35; } }
 @keyframes drip { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(30px); } }

@@ -15,7 +15,7 @@
     <div class="hero__art">
       <p class="sr-only">Ilustración de un sistema hidropónico NFT: una bomba sube el agua con nutrientes desde el tanque, el agua corre por los canales bañando las raíces de las lechugas y regresa al tanque.</p>
       <div class="rig" aria-hidden="true">
-        <p class="rig__bar"><span class="rig__live"></span> Sistema NFT <span class="rig__sep">·</span> el agua recircula</p>
+        <p class="rig__bar"><span class="rig__live"></span> Así crecen nuestras lechugas</p>
         <div class="rig__stage">
           <svg class="rig__svg" viewBox="40 78 540 432">
             <defs>
@@ -72,7 +72,7 @@
               <rect class="channel" x="96" y="128" width="420" height="30" rx="15" fill="url(#nft-pipe)" />
               <g clip-path="url(#nft-film-1)">
                 <rect x="102" y="147" width="408" height="8" fill="url(#nft-water)" />
-                <rect class="run" x="42" y="146" width="528" height="10" fill="url(#nft-streaks)" />
+                <rect class="run" x="-18" y="146" width="600" height="10" fill="url(#nft-streaks)" />
                 @for (x of youngRow; track x) { <g [attr.transform]="'translate(' + x + ' 140) scale(.8)'"><use class="roots" href="#nft-roots" /></g> }
               </g>
               @for (x of youngRow; track x; let i = $index) {
@@ -85,7 +85,7 @@
               <rect class="channel" x="96" y="258" width="420" height="36" rx="18" fill="url(#nft-pipe)" />
               <g clip-path="url(#nft-film-2)">
                 <rect x="102" y="279" width="408" height="11" fill="url(#nft-water)" />
-                <rect class="run" x="42" y="280" width="528" height="10" fill="url(#nft-streaks)" />
+                <rect class="run" x="-18" y="280" width="600" height="10" fill="url(#nft-streaks)" />
                 @for (x of grownRow; track x) { <g [attr.transform]="'translate(' + x + ' 272) scale(1.1)'"><use class="roots" href="#nft-roots" /></g> }
               </g>
               @for (x of grownRow; track x; let i = $index) {
@@ -96,7 +96,8 @@
             <!-- tanque con agua y nutrientes, y la bomba -->
             <rect x="180" y="404" width="260" height="92" rx="18" fill="rgba(255,255,255,.75)" stroke="rgba(62,127,30,.28)" stroke-width="1.5" />
             <g clip-path="url(#nft-tank-in)">
-              <path class="wave" d="M100 432 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V500 H100Z" fill="url(#nft-tank)" />
+              <path class="wave wave--back" d="M100 428 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V500 H100Z" fill="url(#nft-tank)" opacity=".55" />
+              <path class="wave" d="M100 434 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V500 H100Z" fill="url(#nft-tank)" />
               <circle class="bubble" cx="300" cy="486" r="2.5" /><circle class="bubble bubble--2" cx="340" cy="486" r="2" /><circle class="bubble bubble--3" cx="380" cy="486" r="2.5" />
             </g>
             <rect x="196" y="460" width="36" height="26" rx="7" fill="#1E3B2B" stroke="rgba(255,255,255,.6)" />
@@ -106,11 +107,11 @@
             <circle class="drip drip--2" cx="410" cy="402" r="2.4" fill="#C2F7E4" />
           </svg>
 
-          <span class="tip tip--a" style="--x: 48; --y: 5.5"><i></i>Plántulas recién trasplantadas</span>
-          <span class="tip tip--b" style="--x: 48; --y: 56"><i></i>Película de agua sobre las raíces</span>
+          <span class="tip tip--a" style="--x: 48; --y: 5.5"><i></i>Lechuguitas recién sembradas</span>
+          <span class="tip tip--b" style="--x: 48; --y: 56"><i></i>El agua pasa por las raíces</span>
           <span class="tip tip--c" style="--x: 1; --y: 69"><i></i>La bomba sube el agua</span>
-          <span class="tip tip--d" style="--x: 63.5; --y: 28"><i></i>Vuelve al tanque y recircula</span>
-          <span class="tip tip--e" style="--x: 73; --y: 89"><i></i>Agua + nutrientes</span>
+          <span class="tip tip--d" style="--x: 63.5; --y: 28"><i></i>El agua regresa al tanque</span>
+          <span class="tip tip--e" style="--x: 73; --y: 89"><i></i>Agua con nutrientes</span>
         </div>
       </div>
     </div>

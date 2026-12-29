@@ -13,19 +13,6 @@ import { LogoComponent } from '../shared/logo.component';
     <div class="overlay" role="dialog" aria-modal="true" aria-labelledby="acceso-titulo">
       <div class="bg" (click)="close()"></div>
       <div class="box">
-        <svg class="sprouts" viewBox="0 0 150 70" aria-hidden="true">
-          @for (x of [28, 75, 122]; track x; let i = $index) {
-            <g [attr.transform]="'translate(' + x + ' 58)'">
-              <g class="sp" [style.--i]="i">
-                <path d="M0 0 C0 -8 1 -18 0 -26" fill="none" stroke="#5DA832" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M0 -20 C-6 -32 -19 -34 -24 -28 C-18 -19 -7 -17 0 -20Z" fill="#7CCB4A" />
-                <path d="M0 -24 C6 -37 19 -39 24 -33 C18 -24 7 -22 0 -24Z" fill="#9BDB68" />
-              </g>
-            </g>
-          }
-          <rect x="4" y="56" width="142" height="12" rx="6" fill="#fff" stroke="#CFE3CC" />
-          <rect class="film" x="12" y="61" width="126" height="3" rx="1.5" fill="#3FBF98" />
-        </svg>
         <button type="button" class="x" aria-label="Cerrar" (click)="close()"><i class="fa-solid fa-xmark"></i></button>
         <app-logo />
         <h2 id="acceso-titulo">{{ mode() === 'login' ? 'Hola de nuevo' : 'Crea tu cuenta' }}</h2>
@@ -78,14 +65,6 @@ import { LogoComponent } from '../shared/logo.component';
       background: linear-gradient(180deg, #EAF7DE 0%, #fff 38%); box-shadow: 0 40px 80px -30px rgba(22, 60, 30, .6);
       animation: pop .35s var(--ease);
     }
-    /* mini canal hidropónico: los brotes salen al abrir y el agua corre debajo */
-    .sprouts { position: absolute; right: 62px; top: 12px; width: 132px; pointer-events: none; }
-    .sp { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0); animation: sprout .7s var(--ease) calc(.25s + var(--i) * .14s) forwards, sway 3.6s ease-in-out calc(1s + var(--i) * .3s) infinite alternate; }
-    .film { stroke-dasharray: 8 6; stroke: #fff; stroke-width: 1; animation: flow 1.2s linear infinite; }
-    @keyframes sprout { to { transform: scale(1); } }
-    @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
-    @keyframes flow { to { stroke-dashoffset: -14; } }
-    @media (prefers-reduced-motion: reduce) { .sp { animation: none; transform: none; } .film { animation: none; } }
     .x { position: absolute; top: 14px; right: 14px; z-index: 1; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: #fff; color: var(--laguna); box-shadow: var(--shadow); }
     h2 { margin-top: 18px; font-size: 1.9rem; }
     .sub { margin-top: 6px; color: var(--muted); }
