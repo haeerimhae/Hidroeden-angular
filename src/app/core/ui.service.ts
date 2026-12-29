@@ -8,6 +8,8 @@ export class UiService {
   readonly menuOpen = signal(false);
   readonly cartOpen = signal(false);
   readonly welcomeName = signal<string | null>(null);
+  /* la animación de bienvenida sirve al crear cuenta y al volver a entrar */
+  readonly welcomeMode = signal<'register' | 'login'>('register');
   readonly toast = signal<string | null>(null);
   private toastTimer?: ReturnType<typeof setTimeout>;
 

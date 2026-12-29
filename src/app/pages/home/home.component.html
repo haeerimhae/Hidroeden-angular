@@ -1,14 +1,10 @@
-<!-- portada: canal hidropónico con lechugas 3D (raíces en agua con nutrientes) + fotos reales de lechugas -->
+<!-- portada: un sistema NFT animado. Tanque → bomba → canales con película de agua → vuelve al tanque -->
 <section class="wrap hero-wrap">
   <div class="hero">
-    <svg class="greenhouse" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 300 V120 Q150 10 300 120 Q450 10 600 120 V300" />
-      <path d="M150 300 V62 M300 300 V120 M450 300 V62" />
-    </svg>
     <div class="hero__text">
       <p class="eyebrow">Hidroponía en {{ site.city }}</p>
-      <h1>Lechugas que crecen <span class="nowrap"><em class="accent">sin tierra.</em></span></h1>
-      <p class="lead">Las cultivamos en canales hidropónicos: sus raíces toman agua con nutrientes en vez de tierra. Así llegan más frescas y cuidamos el agua.</p>
+      <h1>Lechugas hidropónicas, <span class="nowrap">nacidas del <em class="accent">agua.</em></span></h1>
+      <p class="lead">Cultivadas en {{ site.region.split(' · ')[0] }} con hidroponía: más frescura y un uso cuidadoso del agua.</p>
       <div class="hero__cta">
         <button type="button" class="btn btn-primary" (click)="orderNow()"><i class="fa-solid fa-basket-shopping"></i> Hacer pedido</button>
         <a class="btn btn-line" routerLink="/" fragment="como-cultivamos">Cómo cultivamos</a>
@@ -17,38 +13,105 @@
     </div>
 
     <div class="hero__art">
-      <app-photo-carousel class="photo" label="Fotos de lechugas hidropónicas" [controls]="false" [interval]="4200" [width]="900" />
-
-      <div class="nft" #nft>
-        <div class="nft__plants">
-          @for (seed of [0, 1, 2]; track seed) {
-            <div class="plant" [style.--i]="seed"><app-lettuce-3d [label]="seed === 1 ? 'Lechuga hidropónica en 3D' : ''" [hoverTarget]="nft" /></div>
-          }
-        </div>
-        <div class="pipe" aria-hidden="true">
-          <span class="pipe__cap pipe__cap--l"></span><span class="pipe__cap pipe__cap--r"></span>
-          @for (c of [0, 1, 2]; track c) { <span class="cup" [style.--c]="c"></span> }
-          <div class="pipe__cut">
-            <svg class="roots" viewBox="0 0 300 80" preserveAspectRatio="none">
-              @for (x of [38, 150, 262]; track x) {
-                <g [attr.transform]="'translate(' + x + ' 0)'">
-                  <g class="root" [style.--d]="x / 100 + 's'">
-                    <path d="M0 0 C-4 18 6 32 -2 52 S4 70 -6 80" />
-                    <path d="M-3 6 C-14 22 -10 40 -22 62" />
-                    <path d="M3 8 C14 24 10 40 24 64" />
-                    <path d="M-1 18 C-8 34 -4 50 -12 74" />
-                    <path d="M2 20 C10 36 6 52 14 76" />
-                  </g>
+      <p class="sr-only">Ilustración de un sistema hidropónico NFT: una bomba sube el agua con nutrientes desde el tanque, el agua corre por los canales bañando las raíces de las lechugas y regresa al tanque.</p>
+      <div class="rig" aria-hidden="true">
+        <p class="rig__bar"><span class="rig__live"></span> Sistema NFT <span class="rig__sep">·</span> el agua recircula</p>
+        <div class="rig__stage">
+          <svg class="rig__svg" viewBox="40 78 540 432">
+            <defs>
+              <linearGradient id="nft-pipe" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFFFF" /><stop offset=".5" stop-color="#E9F1F3" /><stop offset="1" stop-color="#B9CBD1" />
+              </linearGradient>
+              <linearGradient id="nft-water" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#C2F7E4" /><stop offset="1" stop-color="#3FBF98" />
+              </linearGradient>
+              <linearGradient id="nft-tank" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8BE8C6" stop-opacity=".85" /><stop offset="1" stop-color="#1E8F6C" stop-opacity=".95" />
+              </linearGradient>
+              <pattern id="nft-streaks" width="60" height="10" patternUnits="userSpaceOnUse">
+                <path d="M4 3 h16 M34 7 h18" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85" />
+              </pattern>
+              <radialGradient id="nft-out" cx=".5" cy=".85" r=".9"><stop offset="0" stop-color="#8EE05A" /><stop offset="1" stop-color="#3E7F1E" /></radialGradient>
+              <radialGradient id="nft-in" cx=".5" cy=".8" r=".9"><stop offset="0" stop-color="#D6F7B0" /><stop offset="1" stop-color="#72C843" /></radialGradient>
+              <!-- lechuga en su canastilla, base en (0,0) -->
+              <g id="nft-lettuce">
+                <path d="M-11 -3 H11 L8 9 H-8 Z" fill="#2B3934" />
+                <g fill="url(#nft-out)">
+                  <ellipse cx="0" cy="-17" rx="10" ry="19" transform="rotate(-78)" /><ellipse cx="0" cy="-17" rx="10" ry="19" transform="rotate(-48)" />
+                  <ellipse cx="0" cy="-17" rx="10" ry="19" transform="rotate(-18)" /><ellipse cx="0" cy="-17" rx="10" ry="19" transform="rotate(18)" />
+                  <ellipse cx="0" cy="-17" rx="10" ry="19" transform="rotate(48)" /><ellipse cx="0" cy="-17" rx="10" ry="19" transform="rotate(78)" />
                 </g>
+                <g fill="url(#nft-in)">
+                  <ellipse cx="0" cy="-15" rx="8" ry="15" transform="rotate(-40)" /><ellipse cx="0" cy="-15" rx="8" ry="15" /><ellipse cx="0" cy="-15" rx="8" ry="15" transform="rotate(40)" />
+                </g>
+                <path d="M0 -4 V-26 M0 -10 L-9 -22 M0 -10 L9 -22" stroke="#EEFBE0" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".8" />
+              </g>
+              <g id="nft-roots" fill="none" stroke="#F4EBD0" stroke-width="1.2" stroke-linecap="round">
+                <path d="M0 0 C-2 4 -4 6 -3 11" /><path d="M0 0 C1 5 3 7 2 12" /><path d="M-3 0 C-5 3 -8 5 -9 9" /><path d="M3 0 C5 3 7 6 8 10" />
+              </g>
+              <clipPath id="nft-film-1"><rect x="102" y="147" width="408" height="8" rx="4" /></clipPath>
+              <clipPath id="nft-film-2"><rect x="102" y="279" width="408" height="11" rx="5.5" /></clipPath>
+              <clipPath id="nft-tank-in"><rect x="186" y="410" width="248" height="80" rx="14" /></clipPath>
+            </defs>
+
+            <!-- tuberías: se dibujan al entrar -->
+            <g class="pipes" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path class="pipe" pathLength="1" d="M200 474 H72 V142 H98 M72 272 H98" />
+              <path class="pipe" pathLength="1" d="M512 151 H546 V380 H410 V398 M512 283 H546" />
+            </g>
+            <!-- agua dentro de las tuberías: sube por la izquierda y baja por la derecha -->
+            <g class="flowlines" fill="none" stroke-linecap="round">
+              <path class="flowline" d="M200 474 H72 V142 H98" />
+              <path class="flowline" d="M72 272 H98" />
+              <path class="flowline flowline--back" d="M512 151 H546 V380 H410 V398" />
+              <path class="flowline flowline--back" d="M512 283 H546" />
+            </g>
+
+            <!-- canal 1: plántulas recién trasplantadas (con leve pendiente, como en los sistemas reales) -->
+            <g transform="rotate(1.4 98 143)">
+              <rect class="channel" x="96" y="128" width="420" height="30" rx="15" fill="url(#nft-pipe)" />
+              <g clip-path="url(#nft-film-1)">
+                <rect x="102" y="147" width="408" height="8" fill="url(#nft-water)" />
+                <rect class="run" x="42" y="146" width="528" height="10" fill="url(#nft-streaks)" />
+                @for (x of youngRow; track x) { <g [attr.transform]="'translate(' + x + ' 140) scale(.8)'"><use class="roots" href="#nft-roots" /></g> }
+              </g>
+              @for (x of youngRow; track x; let i = $index) {
+                <g [attr.transform]="'translate(' + x + ' 131)'"><g class="sprout" [style.--i]="i"><use href="#nft-lettuce" transform="scale(.5)" /></g></g>
               }
-            </svg>
-            <span class="stream"></span>
-          </div>
+            </g>
+
+            <!-- canal 2: lechugas listas para cosechar -->
+            <g transform="rotate(1.4 98 273)">
+              <rect class="channel" x="96" y="258" width="420" height="36" rx="18" fill="url(#nft-pipe)" />
+              <g clip-path="url(#nft-film-2)">
+                <rect x="102" y="279" width="408" height="11" fill="url(#nft-water)" />
+                <rect class="run" x="42" y="280" width="528" height="10" fill="url(#nft-streaks)" />
+                @for (x of grownRow; track x) { <g [attr.transform]="'translate(' + x + ' 272) scale(1.1)'"><use class="roots" href="#nft-roots" /></g> }
+              </g>
+              @for (x of grownRow; track x; let i = $index) {
+                <g [attr.transform]="'translate(' + x + ' 262)'"><g class="sprout sprout--big" [style.--i]="i + 3"><use href="#nft-lettuce" /></g></g>
+              }
+            </g>
+
+            <!-- tanque con agua y nutrientes, y la bomba -->
+            <rect x="180" y="404" width="260" height="92" rx="18" fill="rgba(255,255,255,.75)" stroke="rgba(62,127,30,.28)" stroke-width="1.5" />
+            <g clip-path="url(#nft-tank-in)">
+              <path class="wave" d="M100 432 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V500 H100Z" fill="url(#nft-tank)" />
+              <circle class="bubble" cx="300" cy="486" r="2.5" /><circle class="bubble bubble--2" cx="340" cy="486" r="2" /><circle class="bubble bubble--3" cx="380" cy="486" r="2.5" />
+            </g>
+            <rect x="196" y="460" width="36" height="26" rx="7" fill="#1E3B2B" stroke="rgba(255,255,255,.6)" />
+            <circle class="pump-led" cx="214" cy="473" r="3.2" fill="#A9F07A" />
+            <!-- gotas que regresan al tanque -->
+            <circle class="drip" cx="410" cy="402" r="3" fill="#C2F7E4" />
+            <circle class="drip drip--2" cx="410" cy="402" r="2.4" fill="#C2F7E4" />
+          </svg>
+
+          <span class="tip tip--a" style="--x: 48; --y: 5.5"><i></i>Plántulas recién trasplantadas</span>
+          <span class="tip tip--b" style="--x: 48; --y: 56"><i></i>Película de agua sobre las raíces</span>
+          <span class="tip tip--c" style="--x: 1; --y: 69"><i></i>La bomba sube el agua</span>
+          <span class="tip tip--d" style="--x: 63.5; --y: 28"><i></i>Vuelve al tanque y recircula</span>
+          <span class="tip tip--e" style="--x: 73; --y: 89"><i></i>Agua + nutrientes</span>
         </div>
-        <span class="leg leg--l" aria-hidden="true"></span><span class="leg leg--r" aria-hidden="true"></span>
-        <p class="tagnote tagnote--soil"><i class="fa-solid fa-seedling"></i> Sin tierra</p>
-        <p class="tagnote tagnote--roots"><i class="fa-solid fa-droplet"></i> Raíces en agua con nutrientes</p>
-        <p class="tagnote tagnote--flow"><i class="fa-solid fa-rotate"></i> El agua recircula</p>
       </div>
     </div>
   </div>
@@ -58,6 +121,28 @@
     <li><i class="fa-solid fa-location-dot"></i> Cosecha fresca en Satipo</li>
     <li><i class="fa-brands fa-whatsapp"></i> Pedido por WhatsApp</li>
     <li><i class="fa-solid fa-qrcode"></i> Pago con Yape o Plin</li>
+  </ul>
+</section>
+
+<!-- fotos: mosaico tipo cuaderno de campo -->
+<section class="section wrap field" aria-labelledby="field-title" #field>
+  <div class="field__head">
+    <p class="eyebrow">Así crecen</p>
+    <h2 class="section-title" id="field-title">Raíces en el agua, <em class="accent">hojas al sol</em></h2>
+    <p class="lead">En los canales hidropónicos cada lechuga va en su canastilla. El agua con nutrientes corre por debajo y vuelve a circular.</p>
+    <ul class="chips">
+      <li><i class="fa-solid fa-seedling"></i> Sin tierra</li>
+      <li><i class="fa-solid fa-arrows-rotate"></i> Agua que recircula</li>
+      <li><i class="fa-solid fa-location-dot"></i> Satipo, Junín</li>
+    </ul>
+    <a class="link-more" routerLink="/" fragment="como-cultivamos">Ver cómo cultivamos <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <ul class="field__grid">
+    @for (p of photos; track p.id; let i = $index) {
+      <li class="shot" [class]="'shot shot--' + i" [style.--i]="i">
+        <img [src]="photoUrl(p, i === 0 ? 1100 : 700)" [alt]="p.alt" loading="lazy" decoding="async" (error)="hideCell($event)" />
+      </li>
+    }
   </ul>
 </section>
 
@@ -110,7 +195,6 @@
       </svg>
       <div class="why__plant"><app-lettuce [seed]="31" label="Lechuga" /></div>
     </div>
-    <app-turbine class="why__turbine" [speed]="10" />
   </div>
   <div class="why__text">
     <p class="eyebrow">Por qué hidroponía</p>
@@ -149,7 +233,7 @@
 <!-- próximamente -->
 <section class="section wrap soon" id="proximamente">
   <div class="soon__box">
-    <span class="bub bub--a" aria-hidden="true"></span><span class="bub bub--b" aria-hidden="true"></span>
+    <svg class="soon__leaf" viewBox="0 0 120 120" aria-hidden="true"><path d="M20 104 C18 54 52 18 108 14 C106 70 72 104 20 104Z" /><path d="M24 100 C46 76 70 52 98 26" fill="none" /></svg>
     <div>
       <p class="eyebrow">Próximamente</p>
       <h2 class="section-title">Esto recién es el <em class="accent">comienzo</em></h2>

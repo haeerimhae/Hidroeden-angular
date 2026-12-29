@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { whatsappUrl } from '../core/whatsapp';
 import { SITE } from '../data/site.data';
@@ -9,15 +9,39 @@ import { LogoComponent } from '../shared/logo.component';
   standalone: true,
   imports: [RouterLink, LogoComponent],
   template: `
-    <footer class="foot">
-      <!-- olas en movimiento: 3 capas que se deslizan a distinto ritmo ~ -->
-      <div class="waves" aria-hidden="true">
-        @for (layer of waves; track layer) {
-          <svg class="wave wave--{{ layer }}" viewBox="0 0 2880 80" preserveAspectRatio="none">
-            <path d="M0 40 Q180 12 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40 V80 H0Z" />
-          </svg>
+    <footer class="foot" #foot>
+      <!-- plantitas que brotan del borde del footer y se mecen con el viento ✿ -->
+      <svg class="garden" viewBox="0 0 1440 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="ft-out" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#8ED45C" /><stop offset="1" stop-color="#3E7F1E" /></radialGradient>
+          <radialGradient id="ft-in" cx=".5" cy=".8" r=".9"><stop offset="0" stop-color="#D3F3AE" /><stop offset="1" stop-color="#7CCB4A" /></radialGradient>
+          <!-- lechuga -->
+          <g id="ft-lettuce">
+            <g fill="url(#ft-out)">
+              <ellipse cx="0" cy="-17" rx="10" ry="19" transform="rotate(-70)" /><ellipse cx="0" cy="-17" rx="10" ry="19" transform="rotate(-40)" />
+              <ellipse cx="0" cy="-17" rx="10" ry="19" transform="rotate(-12)" /><ellipse cx="0" cy="-17" rx="10" ry="19" transform="rotate(12)" />
+              <ellipse cx="0" cy="-17" rx="10" ry="19" transform="rotate(40)" /><ellipse cx="0" cy="-17" rx="10" ry="19" transform="rotate(70)" />
+            </g>
+            <g fill="url(#ft-in)"><ellipse cx="0" cy="-15" rx="8" ry="15" transform="rotate(-34)" /><ellipse cx="0" cy="-16" rx="8" ry="16" /><ellipse cx="0" cy="-15" rx="8" ry="15" transform="rotate(34)" /></g>
+          </g>
+          <!-- brote de dos hojas -->
+          <g id="ft-sprout">
+            <path d="M0 0 C0 -10 1 -22 0 -32" fill="none" stroke="#5DA832" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M0 -26 C-6 -38 -20 -40 -26 -34 C-20 -24 -8 -22 0 -26Z" fill="#7CCB4A" />
+            <path d="M0 -30 C6 -44 20 -46 26 -40 C20 -30 8 -28 0 -30Z" fill="#9BDB68" />
+          </g>
+          <!-- hojita larga -->
+          <g id="ft-blade">
+            <path d="M0 0 C-6 -16 -4 -34 4 -46 C8 -30 8 -14 0 0Z" fill="#6CBF3F" />
+            <path d="M0 0 C6 -12 14 -24 22 -30 C18 -16 10 -6 0 0Z" fill="#8ED45C" />
+          </g>
+        </defs>
+        @for (p of plants; track $index) {
+          <g [attr.transform]="'translate(' + p.x + ' 110) scale(' + p.s + ')'">
+            <g class="plant" [style.--d]="p.d"><use [attr.href]="'#ft-' + p.type" /></g>
+          </g>
         }
-      </div>
+      </svg>
       <div class="wrap grid">
         <div class="brand">
           <app-logo [light]="true" />
@@ -47,30 +71,29 @@ import { LogoComponent } from '../shared/logo.component';
       </div>
       <div class="wrap legal">
         <span>© {{ year }} HidroEden. Todos los derechos reservados.</span>
-        <span class="credits">Fotos de lechugas referenciales: <a href="https://www.pexels.com/search/hydroponic%20lettuce/" target="_blank" rel="noopener">Pexels</a>.</span>
+        <span class="credits">Fotos: <a href="https://www.pexels.com/search/hydroponic%20lettuce/" target="_blank" rel="noopener">Pexels</a>.</span>
       </div>
     </footer>
   `,
   styles: [`
     .credits { opacity: .75; }
     .credits a { color: inherit; }
-    .foot { position: relative; margin-top: 100px; padding: 70px 0 28px; background: var(--laguna-deep); color: #CFE7F2; }
-    .waves { position: absolute; left: 0; right: 0; top: -58px; height: 60px; overflow: hidden; pointer-events: none; }
-    .wave { position: absolute; left: 0; bottom: 0; width: 200%; max-width: none; height: 100%; animation: wave-move linear infinite; }
-    .wave--back { height: 100%; fill: var(--agua); opacity: .28; animation-duration: 16s; animation-direction: reverse; }
-    .wave--mid { height: 82%; fill: var(--laguna); opacity: .6; animation-duration: 11s; transform: translateX(-12%); }
-    .wave--front { height: 62%; fill: var(--laguna-deep); animation-duration: 20s; }
-    @keyframes wave-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    @media (prefers-reduced-motion: reduce) { .wave { animation: none; } }
+    .foot { position: relative; margin-top: 120px; padding: 70px 0 28px; background: linear-gradient(180deg, #2F6B2A 0%, #1E4D22 100%); color: #DCEFCF; }
+    .garden { position: absolute; left: 0; bottom: calc(100% - 2px); width: 100%; height: 86px; overflow: visible; pointer-events: none; }
+    .plant { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0); }
+    .foot.in .plant { animation: sprout .9s var(--ease) calc(var(--d) * 1s) forwards, sway 4s ease-in-out calc(var(--d) * 1s + .9s) infinite alternate; }
+    @keyframes sprout { from { transform: scale(0); } to { transform: scale(1); } }
+    @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+    @media (prefers-reduced-motion: reduce) { .plant, .foot.in .plant { transform: none; animation: none; } }
     .grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 32px; }
     .brand p { margin-top: 14px; max-width: 34ch; }
     .motto { font: italic 400 1.35rem var(--serif); color: #fff; }
     h3 { margin-bottom: 14px; font: 600 1rem var(--display); color: #fff; letter-spacing: 0; }
     nav, .grid > div:last-child { display: grid; align-content: start; gap: 10px; }
-    a { color: #CFE7F2; text-decoration: none; width: max-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease), color .2s; }
+    a { color: #DCEFCF; text-decoration: none; width: max-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease), color .2s; }
     a:hover { color: #fff; background-size: 100% 1px; }
-    i { width: 20px; color: #8FE0F5; }
-    .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: .85rem; color: #9FC4D4; }
+    i { width: 20px; color: #B5E88C; }
+    .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: .85rem; color: #BCD9AE; }
     @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
   `],
@@ -78,6 +101,25 @@ import { LogoComponent } from '../shared/logo.component';
 export class SiteFooterComponent {
   protected readonly site = SITE;
   protected readonly year = new Date().getFullYear();
-  protected readonly waves = ['back', 'mid', 'front'];
+  /* plantitas del borde: posición, tamaño, tipo y cuándo brotan */
+  protected readonly plants = Array.from({ length: 34 }, (_, i) => ({
+    x: 14 + i * 42 + ((i * 17) % 13),
+    s: (0.7 + ((i * 29) % 9) / 16).toFixed(2),
+    type: ['lettuce', 'sprout', 'blade', 'lettuce', 'sprout'][(i * 7) % 5],
+    d: ((i * 0.37) % 1.1).toFixed(2),
+  }));
+  private readonly foot = viewChild<ElementRef<HTMLElement>>('foot');
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    /* brotan cuando el footer aparece en pantalla */
+    afterNextRender(() => {
+      const el = this.foot()?.nativeElement;
+      if (!el) return;
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); } }, { threshold: 0.05 });
+      io.observe(el);
+      destroyRef.onDestroy(() => io.disconnect());
+    });
+  }
   protected readonly wsp = whatsappUrl('Hola HidroEden, quiero hacer una consulta 🥬');
 }

@@ -6,16 +6,14 @@ import { CatalogService, soles } from '../../core/catalog.service';
 import { NewsletterService } from '../../core/newsletter.service';
 import { UiService } from '../../core/ui.service';
 import { FAQS, SITE } from '../../data/site.data';
+import { LETTUCE_PHOTOS, photoUrl } from '../../data/photos.data';
 import { LettuceComponent } from '../../shared/lettuce.component';
 import { ProductCardComponent } from '../../shared/product-card.component';
-import { TurbineComponent } from '../../shared/turbine.component';
-import { Lettuce3dComponent } from '../../shared/lettuce3d.component';
-import { PhotoCarouselComponent } from '../../shared/photo-carousel.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, FormsModule, LettuceComponent, TurbineComponent, ProductCardComponent, Lettuce3dComponent, PhotoCarouselComponent],
+  imports: [RouterLink, FormsModule, LettuceComponent, ProductCardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
@@ -28,14 +26,34 @@ export class HomeComponent {
   protected readonly faqs = FAQS;
   protected readonly money = (value: number) => soles.format(value);
   protected readonly open = signal(0);
+  protected readonly photos = LETTUCE_PHOTOS.slice(0, 5);
+  protected readonly photoUrl = photoUrl;
+  /* si una foto no carga, se esconde su casilla */
+  protected hideCell(e: Event) { (e.target as HTMLElement).closest('li')?.setAttribute('hidden', ''); }
+  /* posiciones de las lechugas en los dos canales de la portada */
+  protected readonly youngRow = Array.from({ length: 7 }, (_, i) => 132 + i * 60);
+  protected readonly grownRow = Array.from({ length: 6 }, (_, i) => 140 + i * 72);
   protected email = '';
   protected readonly notice = signal('');
   private readonly why = viewChild<ElementRef<HTMLElement>>('why');
+  private readonly field = viewChild<ElementRef<HTMLElement>>('field');
 
   constructor() {
-    /* la gota baja al ritmo del scroll: mientras lees, cae; al terminar, salpica ٩(◕‿◕)۶
-       se maneja con clases y variables CSS para no redibujar Angular en cada scroll */
+    /* la gota baja al ritmo del scroll: mientras lees, cae; al terminar, salpica ٩(◕‿◕)۶ */
     const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      /* mosaico de fotos: cada cuadro aparece al llegar con el scroll */
+      const field = this.field()?.nativeElement;
+      if (field) {
+        const seen = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          field.classList.add('in');
+          seen.disconnect();
+        }, { threshold: 0.2 });
+        seen.observe(field);
+        destroyRef.onDestroy(() => seen.disconnect());
+      }
+    });
     afterNextRender(() => {
       const section = this.why()?.nativeElement;
       if (!section) return;

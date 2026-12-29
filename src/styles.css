@@ -96,7 +96,7 @@ em.accent, .accent { font-family: var(--serif); font-style: italic; font-weight:
 
 /* stepper de cantidad */
 .qty { display: inline-flex; align-items: center; gap: 4px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
-.qty button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--rocio); color: var(--laguna); transition: background .2s, transform .15s; }
+.qty button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--rocio); color: var(--laguna); transition: background .2s, transform .15s; }
 .qty button:last-child { background: var(--laguna); color: #fff; }
 .qty button:hover { background: var(--cielo); }
 .qty button:last-child:hover { background: var(--laguna-deep); }

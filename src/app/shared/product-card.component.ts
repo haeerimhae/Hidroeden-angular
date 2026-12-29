@@ -42,12 +42,12 @@ import { PhotoCarouselComponent } from './photo-carousel.component';
     .pic { display: block; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; }
     .body { padding-inline: 6px; }
     h3 { font-size: 1.35rem; }
-    h3 a { color: inherit; text-decoration: none; }
+    h3 a { display: inline-block; padding-block: 8px; margin-block: -8px; color: inherit; text-decoration: none; }
     h3 a:hover { color: var(--agua-ink); }
     .price { margin-top: 4px; color: var(--muted); }
     .price b { font: 600 1.25rem var(--display); color: var(--laguna); }
     .short { margin-top: 6px; color: var(--muted); font-size: .95rem; }
-    .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-weight: 700; color: var(--agua-ink); text-decoration: none; }
+    .more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 2px; font-weight: 700; color: var(--agua-ink); text-decoration: none; }
     .more i { transition: transform .2s var(--ease); }
     .more:hover i { transform: translateX(3px); }
     .buy { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }

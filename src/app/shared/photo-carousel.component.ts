@@ -17,7 +17,6 @@ import { LETTUCE_PHOTOS, Photo, photoUrl } from '../data/photos.data';
           </figure>
         }
       </div>
-      @if (showTag()) { <span class="tag">Foto referencial</span> }
       @if (visible().length > 1 && controls()) {
         <button type="button" class="nav nav--prev" aria-label="Foto anterior" (click)="go(current() - 1)"><i class="fa-solid fa-chevron-left"></i></button>
         <button type="button" class="nav nav--next" aria-label="Foto siguiente" (click)="go(current() + 1)"><i class="fa-solid fa-chevron-right"></i></button>
@@ -37,12 +36,8 @@ import { LETTUCE_PHOTOS, Photo, photoUrl } from '../data/photos.data';
     .slide { flex: 0 0 100%; height: 100%; margin: 0; scroll-snap-align: center; overflow: hidden; }
     .slide img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
     .car:hover .slide img { transform: scale(1.04); }
-    .tag {
-      position: absolute; left: 12px; top: 12px; padding: 4px 10px; border-radius: 999px;
-      background: rgba(255, 255, 255, .85); color: var(--ink); font-size: .72rem; font-weight: 700; backdrop-filter: blur(6px);
-    }
     .nav {
-      position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 40px; height: 40px;
+      position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 44px; height: 44px;
       border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: var(--laguna); box-shadow: var(--shadow);
       opacity: 0; transition: opacity .2s, transform .15s; cursor: pointer;
     }
@@ -67,7 +62,6 @@ export class PhotoCarouselComponent implements OnDestroy {
   readonly interval = input(4500);
   readonly width = input(900);
   readonly controls = input(true);
-  readonly showTag = input(true);
 
   private readonly broken = signal<number[]>([]);
   protected readonly visible = computed(() => this.photos().filter((p) => !this.broken().includes(p.id)));
